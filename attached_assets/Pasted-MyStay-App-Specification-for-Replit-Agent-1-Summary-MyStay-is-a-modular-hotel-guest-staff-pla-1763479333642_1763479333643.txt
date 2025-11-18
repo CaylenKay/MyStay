@@ -1,0 +1,181 @@
+MyStay — App Specification for Replit Agent
+1. Summary
+MyStay is a modular hotel guest + staff platform with MVP communication tools and optional smart-room integrations.
+Includes guest app + staff dashboard + backend services.
+Works with legacy hotels and expands with smart hardware where available.
+________________________________________
+2. Core MVP Features (Phase 1)
+Guest App (MVP)
+•	Wi-Fi VoIP calling to front desk
+o	Integration: VoIP Provider / SIP Server
+•	Service requests + real-time messaging
+o	Integration: WebSocket / REST API
+•	Menu ordering + concierge requests
+o	Integration: POS System (optional)
+•	Pre-arrival requests
+•	Post-stay messaging (feedback, follow-up)
+o	Integration: Email / Push Notifications
+•	Guest profile (basic)
+Staff Dashboard (MVP)
+•	Request queue (cleaning, maintenance, front desk)
+•	VoIP call log
+•	Staff task assignment + updates
+•	Basic analytics: request volume, response time
+•	Staff authentication + role control
+Backend Services (MVP)
+•	REST API + WebSocket server
+•	Database models (users, staff, requests, orders, messages, logs)
+•	Push notification service
+•	VoIP integration hooks
+•	Basic PMS webhook listener (optional)
+MVP Integrations (list format)
+•	VoIP Provider / SIP Server
+•	Email Provider / Push Notification Provider
+•	WebSocket Server / REST API
+•	PMS System (basic pull/push)
+________________________________________
+3. Phase 2 Features
+Guest App (Phase 2)
+•	Direct booking
+o	Integration: PMS / Payment Gateway
+•	Rewards + loyalty points
+o	Integration: Loyalty Engine / CRM
+•	Real-time charges/folio tracking
+o	Integration: PMS / POS
+•	Digital room key (NFC / BLE)
+o	Integration: Smart Lock Vendor / BLE API / NFC
+•	Smart room controls (retrofit optional):
+o	Lights
+o	AC / heat
+o	TV (IR blaster hub)
+o	Blinds
+o	Integration: IoT Hub / MQTT / IR Blaster / Smart Plug / Smart Switch
+•	Notifications for cleaning, events, hotel promos
+o	Integration: Push Notifications
+Staff Dashboard (Phase 2)
+•	Booking management panel
+•	Rewards/discount management
+•	Device/room control panel for IoT-enabled rooms
+•	Extended analytics (charges, bookings, upsell opportunities)
+Phase 2 Integrations
+•	PMS / Payment Gateway / POS
+•	Smart Lock Vendor / NFC / BLE
+•	IoT Hub / MQTT / Smart Plug / IR Hub
+•	Loyalty Engine / CRM
+________________________________________
+4. Phase 3 Features
+•	Predictive labor scheduling
+o	Integration: Analytics Engine / Historical DB
+•	Predictive maintenance
+o	Integration: IoT Sensors / Rules Engine
+•	Automated upsell engine (AI or rules-based)
+o	Integration: POS / CRM
+•	Multi-property enterprise dashboard
+•	Advanced BI
+o	Integration: BI Tool / Data Warehouse
+Phase 3 Integrations
+•	BI Tool / Warehouse
+•	CRM / POS / PMS
+•	IoT Sensors / AI Engine
+________________________________________
+5. Hardware Support / Retrofit Strategy
+Supported Smart Hardware
+•	Smart locks (BLE/NFC)
+•	IR blaster hubs (TV control)
+•	Smart plugs/switches (lamps, AC power)
+•	IoT thermostats (AC/Heat)
+•	Motorized blinds
+Retrofit Kits (optional for hotels)
+•	IR hub for legacy TVs
+•	Smart plug for lamps/AC
+•	Relay modules for HVAC or DND lights
+•	Lock upgrade kits (BLE/NFC)
+Unsupported hardware
+•	Pure mechanical devices (no electronics)
+•	Analog thermostats without retrofit module
+•	Non-IR TVs
+•	Old door locks without upgrade option
+________________________________________
+6. System Architecture
+Frontend
+•	Mobile app: React Native / Flutter
+•	Staff dashboard: React / Next.js
+Backend
+•	API: Node.js / Fastify or Python / FastAPI
+•	Real-time: WebSocket / MQTT
+•	Auth: JWT / OAuth2
+Database
+•	Primary DB: PostgreSQL
+•	Cache/Queue: Redis
+•	Optional analytics: ClickHouse / BigQuery
+Cloud / Deployment
+•	Docker / Kubernetes
+•	Object Storage / CDN
+•	CI/CD Pipeline
+________________________________________
+7. Data Models (High-Level)
+User (guest)
+•	id, name, contact, loyalty tier
+•	reservations
+•	device tokens for notifications
+Staff
+•	id, role, department
+•	permissions
+Room
+•	room number
+•	IoT devices (boolean flags or device list)
+•	lock type
+•	status
+Requests
+•	type, guest id, room id
+•	timestamps
+•	assigned staff
+•	status
+Orders
+•	items, price, room
+•	integration id for POS
+Bookings
+•	reservation id
+•	PMS reference
+•	charges / folio entries
+Events / Notifications
+•	type, trigger, timestamp
+•	delivered (yes/no)
+________________________________________
+8. Key Technical Requirements
+VoIP
+•	SIP connection or cloud VoIP provider
+•	Mobile app must support in-app calling via API
+Digital Keys
+•	BLE lock handshake
+•	NFC unlock token
+•	Time-based + room-based key permissions
+•	Offline fallback token if supported by vendor
+Smart Room Controls
+•	MQTT broker for devices
+•	IR emitter commands for TV
+•	REST commands for AC via smart hub
+•	Device state polling
+Security
+•	End-to-end encryption for messaging
+•	All hardware commands must use hashed signatures
+•	Staff dashboard roles enforced server-side
+•	Strong audit logging
+________________________________________
+9. User Flows (Condensed)
+Guest
+1.	Open app → auto-detect reservation (via PMS lookup or QR code)
+2.	Access messaging, VoIP, requests
+3.	If smart devices exist → show device control panel
+4.	If digital key supported → show “Unlock Door” button
+5.	Receive notifications (staff updates, promos)
+6.	On checkout → view charges, leave feedback
+Staff
+1.	Log in → dashboard
+2.	View incoming calls/messages/requests
+3.	Assign tasks
+4.	Update status
+5.	Analytics panel for operations
+________________________________________
+10. Naming & Branding
+Working name: MyStay
